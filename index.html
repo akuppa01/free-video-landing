@@ -2,395 +2,394 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Video Walkthroughs for Empty Rental Listings | Aditya Kuppa, ASVA Group</title>
-<link rel="stylesheet" href="assets/site.css">
-<style>
-  .hero { padding: 20px 0 6px; text-align: center; }
-  h1 {
-    font-family: 'Fraunces', serif;
-    font-weight: 900;
-    font-size: clamp(2.1rem, 5.6vw, 3.1rem);
-    line-height: 1.08;
-    margin: 0 0 16px;
-  }
-  h1 .accent-word { color: var(--free); }
-
-  .sub {
-    font-size: 1.15rem;
-    color: var(--ink-soft);
-    max-width: 52ch;
-    margin: 0 auto 26px;
-  }
-
-  .hero-pill {
-    display: flex;
-    width: fit-content;
-    align-items: center;
-    gap: 8px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 0.95rem;
-    padding: 8px 18px;
-    border-radius: 30px;
-    margin: 0 auto 40px;
-  }
-
-  .hero-cta-wrap { position: relative; display: block; width: fit-content; margin: 0 auto 44px; }
-  .hero-cta-wrap .btn { position: relative; z-index: 2; }
-  .doodle { position: absolute; pointer-events: none; z-index: 1; }
-  .doodle-arrow { width: 42px; height: 42px; top: -36px; left: -40px; transform: rotate(-8deg); }
-  .doodle-star {
-    width: 20px; height: 20px; top: -14px; right: -24px;
-    animation: doodle-pulse 2.6s ease-in-out infinite;
-  }
-  @keyframes doodle-pulse {
-    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
-    50% { transform: scale(1.18) rotate(8deg); opacity: 0.7; }
-  }
-  @media (max-width: 480px) {
-    .doodle-arrow { width: 32px; height: 32px; top: -28px; left: -28px; }
-    .doodle-star { width: 16px; height: 16px; top: -10px; right: -16px; }
-  }
-
-  .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 8px; }
-  @media (max-width: 680px) { .showcase { grid-template-columns: 1fr; } }
-
-  .panel { background: var(--bg-panel); border: 1px solid var(--rule); border-radius: 8px; padding: 8px; cursor: pointer; position: relative; text-align: left; }
-  .panel:hover { border-color: var(--gold); }
-  .panel-inner { position: relative; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: #0c1410; }
-  .panel-label { position: absolute; top: 10px; left: 10px; background: rgba(28,38,32,0.75); color: #fff; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px; border-radius: 3px; z-index: 3; }
-
-  .carousel-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
-  .carousel-img.active { opacity: 1; }
-
-  .video-embed-wrap { position: relative; }
-  .video-embed-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
-  .expand-hint { position: absolute; bottom: 10px; right: 10px; background: rgba(28,38,32,0.75); color: #fff; font-size: 0.72rem; padding: 5px 10px; border-radius: 3px; z-index: 3; }
-
-  .video-caption { font-size: 0.9rem; color: var(--ink-soft); text-align: center; margin: 0 0 32px; }
-
-  .mid-cta { text-align: center; margin: 0 0 40px; }
-  .mid-cta .btn { font-size: 1.05rem; padding: 14px 30px; }
-  .mid-cta span { display: block; margin-top: 10px; font-size: 0.85rem; color: var(--ink-soft); }
-
-  section.stats { border-top: 2px solid var(--rule); padding: 40px 0; text-align: center; }
-  .stats h2 { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.7rem; margin: 0 0 30px; }
-  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; text-align: left; }
-  @media (max-width: 620px) { .stat-grid { grid-template-columns: 1fr; } }
-  .stat-card { background: var(--bg-panel); border: 1px solid var(--rule); border-radius: 8px; padding: 20px; }
-  .stat-big { font-family: 'Fraunces', serif; font-weight: 900; font-size: 2.2rem; color: var(--accent); line-height: 1; margin-bottom: 8px; }
-  .stat-text { color: var(--ink-soft); font-size: 0.98rem; }
-
-  section.steps { border-top: 2px solid var(--rule); padding: 40px 0; }
-  .steps h2 { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.7rem; margin: 0 0 26px; text-align: center; }
-  .step-row { display: grid; grid-template-columns: 44px 1fr; gap: 16px; margin-bottom: 22px; }
-  .step-num {
-    width: 44px; height: 44px; border-radius: 50%;
-    background: var(--accent); color: #fff;
-    font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.2rem;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .step-body b { display: block; margin-bottom: 3px; font-size: 1.05rem; }
-  .step-body span { color: var(--ink-soft); }
-
-  .vr-note {
-    text-align: center;
-    font-size: 0.95rem;
-    color: var(--ink-soft);
-    max-width: 46ch;
-    margin: 0 auto 8px;
-    padding: 14px 18px;
-    background: var(--bg-panel);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-  }
-  .vr-note b { color: var(--ink); }
-
-  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 20, 16, 0.9); z-index: 50; align-items: center; justify-content: center; padding: 24px; }
-  .modal-overlay.open { display: flex; }
-  .modal-box { background: var(--bg); border-radius: 10px; max-width: 920px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 18px; }
-  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .modal-head span { font-family: 'Fraunces', serif; font-size: 1rem; color: var(--ink); }
-  .close-btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; min-width: 44px;
-    background: none; border: 1px solid var(--rule); border-radius: 6px;
-    color: var(--ink); font-size: 0.85rem; padding: 6px 14px; cursor: pointer;
-  }
-  .close-btn:hover { border-color: var(--gold); }
-
-  .modal-video { position: relative; aspect-ratio: 16 / 9; background: #0c1410; border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
-  .modal-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
-  .filmstrip-label { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 8px; }
-  .filmstrip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
-  .thumb { position: relative; flex: 0 0 100px; height: 72px; border-radius: 5px; overflow: hidden; cursor: pointer; border: 2px solid transparent; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .thumb.current { border-color: var(--gold); }
-  .thumb .zoom-btn { position: absolute; top: 2px; right: 2px; background: rgba(28,38,32,0.85); color: #fff; border: none; border-radius: 4px; width: 28px; height: 28px; font-size: 0.85rem; line-height: 28px; text-align: center; cursor: pointer; }
-
-  .photo-lightbox { display: none; position: fixed; inset: 0; background: rgba(10,14,11,0.95); z-index: 60; align-items: center; justify-content: center; padding: 30px; }
-  .photo-lightbox.open { display: flex; }
-  .photo-lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 6px; }
-  .photo-lightbox .close-btn { position: absolute; top: 20px; right: 24px; background: #fff; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASVA Group | Property marketing films from your existing photos</title>
+<meta name="description" content="ASVA Group turns your existing property photos into branded listing films in 16:9 and 9:16. First property $75, with a private preview before you pay on eligible first orders.">
+<link rel="canonical" href="https://asva-video.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASVA Group">
+<meta property="og:title" content="Give every property a cinematic first impression">
+<meta property="og:description" content="Branded property films made from the photos you already have. No new shoot required when your photos are suitable.">
+<meta property="og:url" content="https://asva-video.vercel.app/">
+<meta property="og:image" content="https://asva-video.vercel.app/assets/media/og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111211">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/main.mjs"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://asva-video.vercel.app/#org",
+      "name": "ASVA Group",
+      "url": "https://asva-video.vercel.app/",
+      "logo": "https://asva-video.vercel.app/assets/asva-logo.png",
+      "email": "aditya.kuppa@asvagroup.org",
+      "telephone": "+1-972-742-4637",
+      "founder": { "@type": "Person", "name": "Aditya Kuppa", "jobTitle": "CEO", "sameAs": "https://www.linkedin.com/in/akuppa01/" }
+    },
+    {
+      "@type": "Service",
+      "name": "Cinematic Listing Package",
+      "serviceType": "Property marketing film",
+      "description": "A 30 to 60 second branded property film made from up to 12 suitable existing photos, delivered in 16:9 and 9:16.",
+      "provider": { "@id": "https://asva-video.vercel.app/#org" },
+      "offers": { "@type": "Offer", "price": "150", "priceCurrency": "USD", "description": "Standard launch pricing per property. Introductory rate of $75 for one first property per company, subject to qualification." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<div class="wrap">
-  <header class="top">
-    <a class="brand-logo" href="https://www.asvagroup.org" target="_blank" rel="noopener">
-      <img class="logo-img" src="assets/asva-logo.png" alt="ASVA Group">
-    </a>
-    <a class="profile-link" href="https://www.linkedin.com/in/akuppa01/" target="_blank" rel="noopener" aria-label="Aditya Kuppa, CEO, ASVA Group, view LinkedIn profile">
-      <div class="profile-text">
-        <div class="profile-name">Aditya Kuppa</div>
-        <div class="profile-title">CEO, ASVA Group</div>
-      </div>
-      <div class="profile-photo-wrap">
-        <div class="profile-photo-fallback">AK</div>
-        <img class="profile-photo" src="assets/aditya-headshot.jpg" alt="" onerror="this.style.display='none'">
-        <span class="li-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/>
-          </svg>
-        </span>
-      </div>
-    </a>
-  </header>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="./" aria-label="ASVA Group home"><img src="assets/media/asva-logo-240.png" width="84" height="40" alt="ASVA Group"></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="./#work">Work</a></li>
+        <li><a href="./#process">Process</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="./#partners">Partners</a></li>
+      </ul>
+      <a class="btn btn--small" href="start.html?offer=intro" data-cta="header" data-cta-offer="intro">Start your first property</a>
+    </nav>
+    <button class="menu-toggle" type="button" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-dialog"><span class="menu-toggle__icon" aria-hidden="true"></span>Menu</button>
+  </div>
+</header>
 
-  <nav class="site-nav">
-    <a href="index.html" class="nav-link current">Home</a>
-    <a href="pricing.html" class="nav-link">Pricing</a>
-    <a href="contact.html" class="nav-link">Contact</a>
-  </nav>
-
-  <section class="hero">
-    <h1>Turn your listing photos into a video that helps it <span class="accent-word">rent faster</span></h1>
-    <p class="sub">Send the photos already on your listing. We turn them into a video walkthrough in about 2 days, at no cost to try.</p>
-    <div class="hero-pill">✓ No cost to try &nbsp;·&nbsp; ✓ Ready in about 2 days &nbsp;·&nbsp; ✓ Uses your existing photos</div>
-
-    <div class="hero-cta-wrap">
-      <svg class="doodle doodle-arrow" viewBox="0 0 42 42" fill="none" aria-hidden="true">
-        <path d="M7 5 C 17 1, 33 7, 28 24" stroke="var(--free)" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M19 20 L28 24 L27 14" stroke="var(--free)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <a class="btn" href="contact.html">Get My Free Video</a>
-      <svg class="doodle doodle-star" viewBox="0 0 24 24" fill="var(--gold)" aria-hidden="true">
-        <path d="M12 2 C13 8 16 11 22 12 C16 13 13 16 12 22 C11 16 8 13 2 12 C8 11 11 8 12 2 Z"/>
-      </svg>
+<dialog id="menu-dialog" class="menu-dialog" aria-label="Site menu">
+  <div class="menu-dialog__inner">
+    <div class="menu-dialog__top">
+      <a class="brand" href="./"><img src="assets/media/asva-logo-240.png" width="84" height="40" alt="ASVA Group home"></a>
+      <button class="menu-toggle" type="button" data-menu-close>Close</button>
     </div>
+    <ul>
+      <li><a href="./#work">Work</a></li>
+      <li><a href="./#process">Process</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="./#partners">Partners</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="btn" href="start.html?offer=intro" data-cta="menu" data-cta-offer="intro">Start your first property <span class="btn__price" data-offer="introPrice">$75</span></a>
+    <p class="menu-dialog__meta">aditya.kuppa@asvagroup.org · (972) 742-4637</p>
+  </div>
+</dialog>
 
-    <div class="showcase">
-      <div class="panel" id="panel-photos" tabindex="0" role="button" aria-label="Open photo gallery">
-        <span class="panel-label">The photos we used</span>
-        <div class="panel-inner" id="carousel"></div>
+<main id="main">
+
+  <section class="hero on-dark" aria-labelledby="hero-title">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Property marketing films</p>
+        <h1 id="hero-title">Give every property a cinematic first impression.</h1>
+        <p class="hero__sub">We transform your existing property photos into professionally branded films for listings, websites and social media. No new shoot required when your photos are suitable.</p>
+        <div class="cta-row">
+          <a class="btn btn--light" href="start.html?offer=intro" data-cta="hero" data-cta-offer="intro">Start your first property <span class="btn__price" data-offer="introPrice">$75</span></a>
+          <a class="text-link" href="#work">Explore our work <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero__support">Preview before you pay on eligible first orders · No subscription required</p>
       </div>
-      <div class="panel" id="panel-video" tabindex="0" role="button" aria-label="Open full video">
-        <span class="panel-label">The AI video we made</span>
-        <span class="expand-hint">Click for sound</span>
-        <div class="panel-inner video-embed-wrap">
-          <iframe id="preview-frame"
-            src="https://www.youtube.com/embed/0sU4fHYD-rc?autoplay=1&mute=1&loop=1&playlist=0sU4fHYD-rc&controls=0&modestbranding=1&rel=0&playsinline=1"
-            title="Sample walkthrough video" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <div class="hero__media">
+        <img src="assets/media/hero-1200.webp" srcset="assets/media/hero-760.webp 760w, assets/media/hero-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw" width="1200" height="798" fetchpriority="high" alt="Empty living room with a wood stove and sliding doors, one of the demonstration project's source photos">
+        <a class="play hero__play" href="https://www.youtube.com/watch?v=0sU4fHYD-rc" data-film="apartment">
+          <span class="play__ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          <span class="play__label"><strong>Watch the demonstration film</strong><span>1 minute · sound on</span></span>
+        </a>
+        <p class="hero__caption">Demonstration project · AI-assisted film from existing listing photos</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="section" aria-labelledby="work-title">
+    <div class="container grid">
+      <div class="section-head">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="work-title">Ordinary listing photos, presented as film.</h2>
+        <p class="lead">Every project starts with photos the property already had. No crew and no reshoot.</p>
+      </div>
+
+      <div class="work-feature">
+        <a class="work-tile" href="https://www.youtube.com/watch?v=0sU4fHYD-rc" data-film="apartment" aria-label="Play the Apartment Rental demonstration film, Pittsburgh, PA, about one minute">
+          <img src="assets/media/work-apartment-1200.webp" srcset="assets/media/work-apartment-720.webp 720w, assets/media/work-apartment-1200.webp 1200w" sizes="(max-width: 1440px) 100vw, 1312px" width="1200" height="675" alt="" loading="lazy" decoding="async">
+          <span class="tag">Demonstration project · AI-assisted film from existing listing photos</span>
+          <span class="work-tile__meta">
+            <span>
+              <span class="work-tile__title">Apartment Rental</span>
+              <span class="work-tile__facts">Pittsburgh, PA · about 1 minute · 16:9 · from 20 source photos</span>
+            </span>
+            <span class="play__ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          </span>
+        </a>
+      </div>
+
+      <div class="transform">
+        <div class="transform__intro">
+          <p class="eyebrow">From photo to film</p>
+          <h3>The source: 20 listing photos, as supplied.</h3>
+          <p class="muted">No new photography. The film above was built from these stills: sequenced, given camera movement, edited and finished with music.</p>
+          <a class="text-link" href="https://www.youtube.com/watch?v=0sU4fHYD-rc" data-film="apartment">Watch the result <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="transform__source">
+          <ul class="source-grid" aria-label="Eight of the twenty source photos">
+            <li><img src="assets/media/src-01.webp" width="480" height="319" loading="lazy" decoding="async" alt="Living room with track lighting and a wood stove"></li>
+            <li><img src="assets/media/src-03.webp" width="480" height="319" loading="lazy" decoding="async" alt="Living area looking toward the entry doors"></li>
+            <li><img src="assets/media/src-06.webp" width="480" height="319" loading="lazy" decoding="async" alt="Kitchen with oak cabinets and white appliances"></li>
+            <li><img src="assets/media/src-08.webp" width="480" height="319" loading="lazy" decoding="async" alt="Kitchen sink and counter"></li>
+            <li><img src="assets/media/src-10.webp" width="480" height="319" loading="lazy" decoding="async" alt="Carpeted bedroom with a window"></li>
+            <li><img src="assets/media/src-12.webp" width="480" height="319" loading="lazy" decoding="async" alt="Small carpeted room with a window"></li>
+            <li><img src="assets/media/src-15.webp" width="480" height="319" loading="lazy" decoding="async" alt="Bedroom with a closet"></li>
+            <li><img src="assets/media/src-19.webp" width="480" height="319" loading="lazy" decoding="async" alt="Room with a sliding door to a balcony"></li>
+          </ul>
+          <p class="transform__arrow">8 of the 20 source photos shown</p>
         </div>
       </div>
     </div>
-    <p class="video-caption">This is a real listing in Pittsburgh, PA. These are the same photos, turned into a video using AI. No film crew needed. Click either box to see the whole thing.</p>
+  </section>
 
-    <div class="mid-cta">
-      <a class="btn" href="contact.html">Get My Free Video</a>
-      <span>Takes 30 seconds. No cost, no card.</span>
+  <section class="section section--paper" aria-labelledby="value-title">
+    <div class="container grid">
+      <div class="section-head">
+        <p class="eyebrow">What changes</p>
+        <h2 id="value-title">Your photos. A whole new way to present them.</h2>
+      </div>
+      <ol class="value-list">
+        <li><div><h3>No shoot to schedule</h3><p>When your photos are suitable, there is no crew to book and no unit access to coordinate.</p></div></li>
+        <li><div><h3>Consistent branding</h3><p>Your logo, intro and outro on every film, so listings across a portfolio look like they come from one company.</p></div></li>
+        <li><div><h3>Every format you publish to</h3><p>A 16:9 edit for listing sites and your website, and a 9:16 edit for Reels, Shorts and Stories, from one production.</p></div></li>
+        <li><div><h3>Less to manage</h3><p>One upload, one private preview and one consolidated round of feedback.</p></div></li>
+      </ol>
+      <div class="formats">
+        <div class="formats__stage">
+          <figure class="f-wide">
+            <img src="assets/media/format-16x9.webp" width="960" height="540" loading="lazy" decoding="async" alt="Room with a sliding balcony door, framed as a 16:9 landscape shot">
+            <figcaption><strong>16:9 landscape</strong>Listing sites, websites, email</figcaption>
+          </figure>
+          <figure class="f-tall">
+            <img src="assets/media/format-9x16.webp" width="450" height="800" loading="lazy" decoding="async" alt="Balcony with trees, framed as a 9:16 vertical shot">
+            <figcaption><strong>9:16 vertical</strong>Reels, Shorts, Stories</figcaption>
+          </figure>
+        </div>
+        <p class="formats__note">Format illustration using frames from the demonstration project's source photos.</p>
+      </div>
     </div>
   </section>
 
-  <section class="stats">
-    <h2>Why homes with video rent faster</h2>
-    <div class="stat-grid">
-      <div class="stat-card">
-        <div class="stat-big">87% more</div>
-        <div class="stat-text">Listings with a video get way more views than listings with just photos.</div>
+  <section id="process" class="section on-dark" aria-labelledby="process-title">
+    <div class="container grid">
+      <div class="section-head">
+        <p class="eyebrow">Process</p>
+        <h2 id="process-title">Three steps, one point of contact.</h2>
+        <p class="lead">Production starts only after we have confirmed your photos, scope and timing with you.</p>
       </div>
-      <div class="stat-card">
-        <div class="stat-big">1 in 4</div>
-        <div class="stat-text">Many renters sign a lease without ever seeing the place in person. A video often helps them feel safe doing that.</div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num" aria-hidden="true">01</span>
+          <h3>Send your photos</h3>
+          <p>Share up to <span data-offer="maxPhotos">12</span> photos of one property, your logo and any notes. You can start your request before your photos are ready.</p>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">02</span>
+          <h3>We craft your film</h3>
+          <p>We plan the sequence, create AI-assisted motion from your stills, then edit, brand and score the film with licensed music. A person checks every frame against your original photos.</p>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">03</span>
+          <h3>Review, approve and publish</h3>
+          <p>You receive a private, watermarked preview and one consolidated revision round. After approval and payment, we deliver clean files ready to publish.</p>
+        </li>
+      </ol>
+      <p class="timing">
+        <span><strong>First preview</strong> targeted within <span data-offer="previewDays">7 business days</span> of complete, approved assets and order acceptance</span>
+        <span><strong>Payment</strong> after approval on eligible first orders, upfront for returning orders</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="pricing" class="section" aria-labelledby="offer-title">
+    <div class="container grid">
+      <div class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2 id="offer-title">One package, priced per property.</h2>
+        <p class="lead">No subscription. Start with a single property at the introductory rate.</p>
       </div>
-      <div class="stat-card">
-        <div class="stat-big">300% more</div>
-        <div class="stat-text">Renters who watch a video are much more likely to book a showing or sign a lease.</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-big">Big companies do this</div>
-        <div class="stat-text">Greystar is one of the biggest apartment companies in the country. They use video to fill units faster and charge more rent.</div>
+      <div class="offer">
+        <div class="offer__detail">
+          <h3 class="offer__name" data-offer="packageName">Cinematic Listing Package</h3>
+          <p class="offer__summary">A finished, branded film of one property, ready for listing sites, your website and social media.</p>
+          <p class="offer__label">Included</p>
+          <ul class="check-list" data-offer-list="includes">
+            <li>One edited property film, 30 to 60 seconds, from up to 12 suitable photos of one property or unit</li>
+            <li>Landscape 16:9 and vertical 9:16 exports of the same edit, 1080p where source quality allows</li>
+            <li>Your company branding with a simple intro and outro</li>
+            <li>Commercially licensed music</li>
+            <li>One ready-to-publish caption</li>
+            <li>One consolidated revision round within scope</li>
+          </ul>
+          <p class="offer__label">Not included</p>
+          <ul class="plain-list" data-offer-list="excludes">
+            <li>Custom voiceover</li>
+            <li>Filming or new photography</li>
+            <li>Social posting or ad management</li>
+            <li>Additional properties or major creative rework (quoted separately)</li>
+          </ul>
+        </div>
+        <div class="offer__price">
+          <p class="offer__label">First property</p>
+          <div class="price"><span class="price__amount" data-offer="introPrice">$75</span><span class="price__unit">USD, introductory rate</span></div>
+          <p class="price-note">One introductory package per company, subject to qualification and capacity.</p>
+          <div class="price-standard"><span class="price__amount" data-offer="standardPrice">$150</span><span class="price__unit">per property after that, standard launch pricing</span></div>
+          <p class="terms"><strong>Preview before you pay.</strong> Eligible first orders have no upfront charge. You receive a private, watermarked preview and pay only if you approve it. If you decline, there is no obligation, and the preview is not licensed for use.</p>
+          <a class="btn" href="start.html?offer=intro" data-cta="offer" data-cta-offer="intro">Start your first property <span class="btn__price" data-offer="introPrice">$75</span></a>
+          <a class="text-link" href="contact.html?topic=portfolio#portfolio" data-cta="offer-portfolio" data-cta-offer="portfolio">Discuss portfolio pricing <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="steps">
-    <h2>How it works</h2>
-    <div class="step-row">
-      <div class="step-num">1</div>
-      <div class="step-body"><b>Send me a link to any empty listing</b><span>One you already have posted. No new photos needed.</span></div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">2</div>
-      <div class="step-body"><b>Our AI builds the video</b><span>It turns your photos into a video tour. No film crew. No reshoot. Takes about 2 days.</span></div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">3</div>
-      <div class="step-body"><b>You get the finished video</b><span>Use it however you want. No cost, no catch. If you like it, we can talk about your other units too.</span></div>
+  <section id="partners" class="section on-dark" aria-labelledby="partners-title">
+    <div class="container grid">
+      <div class="partners__copy">
+        <p class="eyebrow">Partners</p>
+        <h2 id="partners-title">Your brand. Your clients. Our production.</h2>
+        <p class="lead">For agencies and marketing teams that serve property managers. We produce listing films under your brand, so you can offer video without building a production team.</p>
+        <a class="btn btn--outline" href="contact.html?topic=partner#partner" data-cta="partners">Discuss a white-label pilot</a>
+      </div>
+      <ul class="partners__points">
+        <li><strong>Delivered under your brand</strong>Your logo and templates on every film.</li>
+        <li><strong>Your client relationships stay yours</strong>We don't contact your clients without your permission. Confidentiality is set out in written terms.</li>
+        <li><strong>Start with a pilot</strong>A small batch to check quality and turnaround. Partner pricing is quoted per pilot.</li>
+      </ul>
     </div>
   </section>
 
-  <p class="vr-note"><b>Want to go further?</b> We can also make VR walkthroughs for your listing. Just ask when you reach out.</p>
-
-  <section class="cta">
-    <h2>Want one for your listing?</h2>
-    <p>It costs you nothing to try. Send a listing link and get your video back in about 2 days.</p>
-    <a class="btn" href="contact.html">Get My Free Video</a>
-    <span class="contact-note">or call/text <a href="tel:9727424637">(972) 742-4637</a></span>
+  <section id="faq" class="section section--paper" aria-labelledby="faq-title">
+    <div class="container grid">
+      <div class="faq__head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions, answered plainly.</h2>
+        <p class="muted">Anything else? Email <a href="mailto:aditya.kuppa@asvagroup.org">aditya.kuppa@asvagroup.org</a>.</p>
+      </div>
+      <div class="faq__list">
+        <details>
+          <summary>What photos work best?</summary>
+          <div class="answer"><p>Sharp, well-lit photos of the actual property, ideally 1200 pixels wide or larger, horizontal, and free of watermarks or text overlays. Up to 12 photos per film. If your photos aren't suitable, we'll tell you before anything starts.</p></div>
+        </details>
+        <details>
+          <summary>Is the film made with AI?</summary>
+          <div class="answer"><p>It is AI-assisted. We use AI tools to plan shots and create camera movement from your still photos. A person then edits the film, adds your branding and music, and checks every frame against your original photos. It is not filmed footage, and it is not an interactive or measurable 3D tour.</p></div>
+        </details>
+        <details>
+          <summary>Will the film show anything that isn't really there?</summary>
+          <div class="answer"><p>No. We don't add amenities, furniture, views, finishes or rooms. Every frame is checked against your photos for layout, fixtures, windows and views. Where a photo can't be animated faithfully, we use gentler motion or leave it out. Material factual errors are corrected before delivery.</p></div>
+        </details>
+        <details>
+          <summary>How long does it take?</summary>
+          <div class="answer"><p>We target your first preview within <span data-offer="previewDays">7 business days</span> of receiving complete, approved assets and accepting your order. Final files follow your approval, payment and any revision. If we're near capacity, we'll tell you the expected date before you commit.</p></div>
+        </details>
+        <details>
+          <summary>What do I receive?</summary>
+          <div class="answer"><p>One film of 30 to 60 seconds in 16:9 landscape and 9:16 vertical, at 1080p where your photos allow, with your branding, licensed music and one ready-to-publish caption.</p></div>
+        </details>
+        <details>
+          <summary>How do revisions work?</summary>
+          <div class="answer"><p>One consolidated revision round is included. Gather your team's feedback into a single list and we'll apply it within the package scope. Voiceover, new footage or major creative changes are quoted separately.</p></div>
+        </details>
+        <details>
+          <summary>How does payment work?</summary>
+          <div class="answer"><p>Eligible first orders have no upfront charge: we send an invoice after you approve the preview, and clean files follow payment. Returning orders are paid upfront. Custom projects take a 50% deposit with the balance due before final delivery, under a written scope. We never take card details on this website.</p></div>
+        </details>
+        <details>
+          <summary>Can I use the preview?</summary>
+          <div class="answer"><p>The preview is private and watermarked, for review only, and is not licensed for publishing. If you decline it, there is no charge and no obligation.</p></div>
+        </details>
+        <details>
+          <summary>Who has rights to the photos and the film?</summary>
+          <div class="answer"><p>You confirm that you have the right to use the photos and logo you send, and to have them processed with AI tools. Once paid, you can use the final film to market the property. Music is commercially licensed for that use.</p></div>
+        </details>
+        <details>
+          <summary>Do you offer volume pricing?</summary>
+          <div class="answer"><p>Yes. Tell us roughly how many properties you market and we'll put together a portfolio quote. Prepaid bundles are planned, and their terms will be published before they are offered.</p></div>
+        </details>
+        <details>
+          <summary>Can I cancel?</summary>
+          <div class="answer"><p>You can cancel at no cost before production starts. On eligible first orders you can also decline the preview and owe nothing. For paid and custom projects, cancellation terms are set out in your written scope.</p></div>
+        </details>
+        <details>
+          <summary>Will this help us lease faster?</summary>
+          <div class="answer"><p>We don't promise leasing outcomes, leads or views. The film is designed to present your property well on the channels you already use. Results depend on the property, its price, the market and how the film is distributed.</p></div>
+        </details>
+      </div>
+    </div>
   </section>
 
-  <footer>
-    Aditya Kuppa · ASVA Group · <a href="mailto:aditya.kuppa@asvagroup.org">aditya.kuppa@asvagroup.org</a> · <a href="tel:9727424637">(972) 742-4637</a>
-  </footer>
-</div>
+  <section class="section on-dark closing" aria-labelledby="closing-title">
+    <div class="container grid">
+      <h2 id="closing-title">Start with one property.</h2>
+      <p class="lead">Send the photos you already have. We'll confirm they're suitable, the scope and the timing before anything begins.</p>
+      <div class="cta-row">
+        <a class="btn btn--light" href="start.html?offer=intro" data-cta="closing" data-cta-offer="intro">Start your first property <span class="btn__price" data-offer="introPrice">$75</span></a>
+        <a class="text-link" href="pricing.html">See pricing details <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="founder">
+        <img src="assets/media/headshot-112.webp" width="48" height="48" alt="" loading="lazy">
+        <span>Prefer to talk first? <strong>Aditya Kuppa</strong>, CEO, ASVA Group</span>
+        <a href="mailto:aditya.kuppa@asvagroup.org">aditya.kuppa@asvagroup.org</a>
+        <a href="tel:+19727424637">(972) 742-4637</a>
+        <a href="https://www.linkedin.com/in/akuppa01/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
 
-<div class="modal-overlay" id="modal-overlay">
-  <div class="modal-box">
-    <div class="modal-head">
-      <span>An apartment in Pittsburgh, PA (full video)</span>
-      <button class="close-btn" id="modal-close">Close ✕</button>
+</main>
+
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="site-footer__brand">
+      <img src="assets/media/asva-logo-240.png" width="84" height="40" alt="ASVA Group">
+      <p>Branded property films made from the photos you already have.</p>
     </div>
-    <div class="modal-video">
-      <div id="modal-player"></div>
+    <nav aria-label="Footer">
+      <p class="footer-title">Site</p>
+      <ul>
+        <li><a href="./#work">Work</a></li>
+        <li><a href="./#process">Process</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="./#partners">Partners</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__contact">
+      <p class="footer-title">Contact</p>
+      <ul>
+        <li><a href="mailto:aditya.kuppa@asvagroup.org">aditya.kuppa@asvagroup.org</a></li>
+        <li><a href="tel:+19727424637">(972) 742-4637</a></li>
+        <li><a href="https://www.linkedin.com/in/akuppa01/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="contact.html?topic=partner#partner">Partner inquiries</a></li>
+      </ul>
     </div>
-    <p class="filmstrip-label">Click a photo to jump to that part of the video. Click the ⤢ to see the photo full-size.</p>
-    <div class="filmstrip" id="filmstrip"></div>
+    <p class="site-footer__legal"><span>© 2026 ASVA Group</span><span>Demonstration work is labeled as such.</span></p>
   </div>
-</div>
+</footer>
 
-<div class="photo-lightbox" id="photo-lightbox">
-  <button class="close-btn" id="lightbox-close">Close ✕</button>
-  <img id="lightbox-img" src="" alt="Property photo, full size">
-</div>
-
-<script src="https://www.youtube.com/iframe_api"></script>
-<script>
-  const PHOTOS = [
-    "assets/photos/photo-01.jpg","assets/photos/photo-02.jpg","assets/photos/photo-03.jpg","assets/photos/photo-04.jpg",
-    "assets/photos/photo-05.jpg","assets/photos/photo-06.jpg","assets/photos/photo-07.jpg","assets/photos/photo-08.jpg",
-    "assets/photos/photo-09.jpg","assets/photos/photo-10.jpg","assets/photos/photo-11.jpg","assets/photos/photo-12.jpg",
-    "assets/photos/photo-13.jpg","assets/photos/photo-14.jpg","assets/photos/photo-15.jpg","assets/photos/photo-16.jpg",
-    "assets/photos/photo-17.jpg","assets/photos/photo-18.jpg","assets/photos/photo-19.jpg","assets/photos/photo-20.jpg"
-  ];
-  const VIDEO_ID = "0sU4fHYD-rc";
-
-  const carousel = document.getElementById('carousel');
-  PHOTOS.forEach((src, i) => {
-    const img = document.createElement('img');
-    img.src = src;
-    img.className = 'carousel-img' + (i === 0 ? ' active' : '');
-    img.alt = 'Listing photo ' + (i + 1);
-    carousel.appendChild(img);
-  });
-  let carouselIndex = 0;
-  const carouselImgs = () => carousel.querySelectorAll('.carousel-img');
-  setInterval(() => {
-    const imgs = carouselImgs();
-    imgs[carouselIndex].classList.remove('active');
-    carouselIndex = (carouselIndex + 1) % imgs.length;
-    imgs[carouselIndex].classList.add('active');
-  }, 2500);
-
-  const overlay = document.getElementById('modal-overlay');
-  const openModal = () => {
-    overlay.classList.add('open');
-    if (modalPlayer && modalPlayer.playVideo) {
-      modalPlayer.unMute();
-      modalPlayer.playVideo();
-    } else if (!modalPlayer && window.YT && window.YT.Player) {
-      // Created here, synchronously inside the click handler, so this counts
-      // as a direct result of the user's tap. Mobile browsers (iOS Safari in
-      // particular) block unmuted autoplay started from an async callback
-      // that isn't tied to a gesture like this one is.
-      createModalPlayer();
-    } else {
-      pendingOpen = true;
-    }
-  };
-  const closeModal = () => {
-    overlay.classList.remove('open');
-    if (modalPlayer && modalPlayer.pauseVideo) modalPlayer.pauseVideo();
-  };
-  document.getElementById('panel-photos').addEventListener('click', openModal);
-  document.getElementById('panel-video').addEventListener('click', openModal);
-  document.getElementById('panel-photos').addEventListener('keypress', e => { if (e.key === 'Enter') openModal(); });
-  document.getElementById('panel-video').addEventListener('keypress', e => { if (e.key === 'Enter') openModal(); });
-  document.getElementById('modal-close').addEventListener('click', closeModal);
-  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-
-  const lightbox = document.getElementById('photo-lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const openLightbox = (src) => { lightboxImg.src = src; lightbox.classList.add('open'); };
-  document.getElementById('lightbox-close').addEventListener('click', () => lightbox.classList.remove('open'));
-  lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
-
-  const filmstrip = document.getElementById('filmstrip');
-  PHOTOS.forEach((src, i) => {
-    const thumb = document.createElement('div');
-    thumb.className = 'thumb' + (i === 0 ? ' current' : '');
-    thumb.innerHTML = '<img src="' + src + '" alt="Photo ' + (i + 1) + '"><button class="zoom-btn" aria-label="View full size">⤢</button>';
-    thumb.addEventListener('click', (e) => {
-      if (e.target.classList.contains('zoom-btn')) {
-        e.stopPropagation();
-        openLightbox(src);
-        return;
-      }
-      filmstrip.querySelectorAll('.thumb').forEach(t => t.classList.remove('current'));
-      thumb.classList.add('current');
-      seekToPhoto(i);
-    });
-    filmstrip.appendChild(thumb);
-  });
-
-  let modalPlayer;
-  let pendingOpen = false;
-  function createModalPlayer() {
-    modalPlayer = new YT.Player('modal-player', {
-      videoId: VIDEO_ID,
-      playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
-      events: {
-        onReady: () => {
-          modalPlayer.unMute();
-          modalPlayer.playVideo();
-        }
-      }
-    });
-  }
-  // Required global callback name the YouTube iframe API looks for once it
-  // finishes loading. We don't build the player here on page load, only if
-  // someone already tried to open the modal before the API was ready.
-  function onYouTubeIframeAPIReady() {
-    if (pendingOpen) {
-      pendingOpen = false;
-      createModalPlayer();
-    }
-  }
-  function seekToPhoto(index) {
-    if (!modalPlayer || !modalPlayer.getDuration) return;
-    const duration = modalPlayer.getDuration();
-    if (!duration) return;
-    // Approximation: assumes the video covers rooms in roughly the same
-    // order as the photo set. Hand-adjust once you've reviewed actual timing.
-    const seekSeconds = ((index + 0.5) / PHOTOS.length) * duration;
-    modalPlayer.seekTo(seekSeconds, true);
-    modalPlayer.playVideo();
-  }
-</script>
-
+<dialog id="film-dialog" class="film-dialog on-dark" aria-labelledby="film-dialog-title">
+  <div class="film-dialog__bar">
+    <h2 id="film-dialog-title" class="film-dialog__title">Apartment Rental, Pittsburgh, PA</h2>
+    <button type="button" class="film-dialog__close" data-film-close>Close <span aria-hidden="true">✕</span></button>
+  </div>
+  <div class="film-dialog__frame"></div>
+  <div class="film-dialog__foot">
+    <span>Demonstration project · AI-assisted film from existing listing photos</span>
+    <a data-film-link href="https://www.youtube.com/watch?v=0sU4fHYD-rc" target="_blank" rel="noopener">Open on YouTube</a>
+  </div>
+</dialog>
 </body>
 </html>
