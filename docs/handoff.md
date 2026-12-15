@@ -2,7 +2,7 @@
 
 Branch: `redesign/film-studio`. Production (`main`, asva-video.vercel.app, GitHub Pages) is unchanged.
 
-Preview: https://site-package-j2uxd0r4o-aditya-ks-projects-89027c29.vercel.app (Vercel Authentication: sign in to Vercel to view). New pushes to the branch get new preview URLs; the branch alias is `site-package-git-redesign-film-studio-aditya-ks-projects-89027c29.vercel.app`.
+Preview (always the latest commit on this branch): https://site-package-git-redesign-fi-686846-aditya-ks-projects-89027c29.vercel.app , currently deployment `site-package-j0abmc45g`. It is behind Vercel Authentication, so sign in to Vercel to view it.
 
 ## Launch blockers (production should wait for these)
 
