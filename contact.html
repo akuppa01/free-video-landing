@@ -2,109 +2,128 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact | Aditya Kuppa, ASVA Group</title>
-<meta name="description" content="Tell us about your listing, or reach Aditya Kuppa directly by phone, text, email, or LinkedIn.">
-<link rel="stylesheet" href="assets/site.css">
-<style>
-  .tally-section { border-top: 2px solid var(--rule); padding: 32px 0 8px; }
-  .tally-wrap { background: var(--bg-panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; }
-  .tally-wrap iframe { display: block; border: 0; width: 100%; }
-
-  .method-lead { text-align: center; color: var(--ink-soft); font-size: 0.95rem; margin: 6px 0 18px; }
-  .contact-methods { padding: 30px 0 10px; }
-  .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  @media (max-width: 680px) { .method-grid { grid-template-columns: 1fr; } }
-  .method-card {
-    display: block;
-    background: var(--bg-panel); border: 1px solid var(--rule); border-radius: 10px;
-    padding: 22px; text-align: center; text-decoration: none;
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-  .method-card:hover { border-color: var(--gold); background: #fff; }
-  .method-card .method-label { font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
-  .method-card .method-value { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.05rem; color: var(--ink); }
-  .method-card:hover .method-value { color: var(--accent); }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | ASVA Group</title>
+<meta name="description" content="Contact ASVA Group about a first property film, portfolio pricing or a white-label partnership.">
+<link rel="canonical" href="https://asvagroup.org/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ASVA Group">
+<meta property="og:title" content="Contact | ASVA Group">
+<meta property="og:description" content="First property films, portfolio pricing and white-label partnerships.">
+<meta property="og:url" content="https://asvagroup.org/contact.html">
+<meta property="og:image" content="https://asvagroup.org/assets/media/og-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111211">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/main.mjs"></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<div class="wrap">
-  <header class="top">
-    <a class="brand-logo" href="https://www.asvagroup.org" target="_blank" rel="noopener">
-      <img class="logo-img" src="assets/asva-logo.png" alt="ASVA Group">
-    </a>
-    <a class="profile-link" href="https://www.linkedin.com/in/akuppa01/" target="_blank" rel="noopener" aria-label="Aditya Kuppa, CEO, ASVA Group, view LinkedIn profile">
-      <div class="profile-text">
-        <div class="profile-name">Aditya Kuppa</div>
-        <div class="profile-title">CEO, ASVA Group</div>
-      </div>
-      <div class="profile-photo-wrap">
-        <div class="profile-photo-fallback">AK</div>
-        <img class="profile-photo" src="assets/aditya-headshot.jpg" alt="" onerror="this.style.display='none'">
-        <span class="li-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/>
-          </svg>
-        </span>
-      </div>
-    </a>
-  </header>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="./" aria-label="ASVA Group home"><img src="assets/media/asva-logo-240.png" width="84" height="40" alt="ASVA Group"></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="./#work">Work</a></li>
+        <li><a href="./#process">Process</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="./#partners">Partners</a></li>
+      </ul>
+      <a class="btn btn--small" href="start.html?offer=intro" data-cta="header" data-cta-offer="intro">Start your first property</a>
+    </nav>
+    <button class="menu-toggle" type="button" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-dialog"><span class="menu-toggle__icon" aria-hidden="true"></span>Menu</button>
+  </div>
+</header>
 
-  <nav class="site-nav">
-    <a href="index.html" class="nav-link">Home</a>
-    <a href="pricing.html" class="nav-link">Pricing</a>
-    <a href="contact.html" class="nav-link current">Contact</a>
-  </nav>
-
-  <section class="page-hero">
-    <h1>Contact us</h1>
-    <p class="sub">Tell us about your listing below, or reach out directly.</p>
-  </section>
-
-  <section class="tally-section">
-    <div class="tally-wrap">
-      <iframe data-tally-src="https://tally.so/embed/xX1qMy?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-        loading="lazy" width="100%" height="400" frameborder="0" marginheight="0" marginwidth="0"
-        title="Contact form"></iframe>
+<dialog id="menu-dialog" class="menu-dialog" aria-label="Site menu">
+  <div class="menu-dialog__inner">
+    <div class="menu-dialog__top">
+      <a class="brand" href="./"><img src="assets/media/asva-logo-240.png" width="84" height="40" alt="ASVA Group home"></a>
+      <button class="menu-toggle" type="button" data-menu-close>Close</button>
     </div>
-    <script>
-      var d = document, w = "https://tally.so/widgets/embed.js",
-      v = function() {
-        if (typeof Tally !== "undefined") { Tally.loadEmbeds(); return; }
-        d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e) { e.src = e.dataset.tallySrc; });
-      };
-      if (typeof Tally !== "undefined") { v(); }
-      else if (d.querySelector('script[src="' + w + '"]') == null) {
-        var s = d.createElement("script");
-        s.src = w; s.onload = v; s.onerror = v;
-        d.body.appendChild(s);
-      } else { v(); }
-    </script>
-  </section>
+    <ul>
+      <li><a href="./#work">Work</a></li>
+      <li><a href="./#process">Process</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="./#partners">Partners</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+    <a class="btn" href="start.html?offer=intro" data-cta="menu" data-cta-offer="intro">Start your first property <span class="btn__price" data-offer="introPrice">$75</span></a>
+    <p class="menu-dialog__meta">aditya.kuppa@asvagroup.org · (972) 742-4637</p>
+  </div>
+</dialog>
 
-  <section class="contact-methods">
-    <p class="method-lead">Or reach out directly:</p>
-    <div class="method-grid">
-      <a class="method-card" href="tel:9727424637">
-        <div class="method-label">Call or text</div>
-        <div class="method-value">(972) 742-4637</div>
-      </a>
-      <a class="method-card" href="mailto:aditya.kuppa@asvagroup.org">
-        <div class="method-label">Email</div>
-        <div class="method-value">aditya.kuppa@asvagroup.org</div>
-      </a>
-      <a class="method-card" href="https://www.linkedin.com/in/akuppa01/" target="_blank" rel="noopener">
-        <div class="method-label">LinkedIn</div>
-        <div class="method-value">akuppa01</div>
-      </a>
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container grid">
+      <p class="eyebrow" style="grid-column: 1 / -1">Contact</p>
+      <h1 id="page-title">How can we help?</h1>
+      <p class="lead">Choose the route that fits. Each one reaches Aditya Kuppa, CEO, directly.</p>
     </div>
   </section>
 
-  <footer>
-    Aditya Kuppa · ASVA Group · <a href="mailto:aditya.kuppa@asvagroup.org">aditya.kuppa@asvagroup.org</a> · <a href="tel:9727424637">(972) 742-4637</a>
-  </footer>
-</div>
+  <section class="section" style="padding-top: 0" aria-label="Contact routes">
+    <div class="container grid">
+      <ul class="routes">
+        <li id="start" class="route" data-route="start">
+          <p class="eyebrow">One property</p>
+          <h2>Start your first property</h2>
+          <p>A short request form for one property. We confirm photo suitability, scope and timing before production. <span data-offer="introPrice">$75</span> for your first property.</p>
+          <div class="cta-row"><a class="btn" href="start.html?offer=intro" data-cta="contact-start" data-cta-offer="intro">Start a request</a></div>
+        </li>
+        <li id="portfolio" class="route" data-route="portfolio">
+          <p class="eyebrow">Property managers</p>
+          <h2>Portfolio pricing</h2>
+          <p>Marketing several properties a month? Tell us roughly how many and where they are listed, and we'll send portfolio pricing.</p>
+          <div class="cta-row"><a class="btn btn--outline" href="mailto:aditya.kuppa@asvagroup.org?subject=Portfolio%20pricing%20inquiry&amp;body=Name%3A%0D%0ACompany%3A%0D%0AProperties%20marketed%20per%20month%20(approx.)%3A%0D%0AListing%20or%20website%20link%3A%0D%0ANotes%3A%0D%0A" data-track="primary_cta_click" data-topic="portfolio">Email about portfolio pricing</a></div>
+        </li>
+        <li id="partner" class="route" data-route="partner">
+          <p class="eyebrow">Agencies</p>
+          <h2>White-label pilot</h2>
+          <p>Offer property films under your own brand. Tell us about your agency and expected volume; pilot terms, pricing and confidentiality are agreed in writing.</p>
+          <div class="cta-row"><a class="btn btn--outline" href="mailto:aditya.kuppa@asvagroup.org?subject=White-label%20pilot%20inquiry&amp;body=Name%3A%0D%0AAgency%3A%0D%0AWork%20email%3A%0D%0AWebsite%3A%0D%0AEstimated%20monthly%20volume%20(properties)%3A%0D%0ANotes%3A%0D%0A" data-track="partner_inquiry" data-topic="partner">Discuss a white-label pilot</a></div>
+        </li>
+      </ul>
+      <div class="direct">
+        <a href="mailto:aditya.kuppa@asvagroup.org">aditya.kuppa@asvagroup.org</a>
+        <a href="tel:+19727424637">(972) 742-4637, call or text</a>
+        <a href="https://www.linkedin.com/in/akuppa01/" target="_blank" rel="noopener">Aditya Kuppa on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
 
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="site-footer__brand">
+      <img src="assets/media/asva-logo-240.png" width="84" height="40" alt="ASVA Group">
+      <p>Branded property films made from the photos you already have.</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="footer-title">Site</p>
+      <ul>
+        <li><a href="./#work">Work</a></li>
+        <li><a href="./#process">Process</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="./#partners">Partners</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__contact">
+      <p class="footer-title">Contact</p>
+      <ul>
+        <li><a href="mailto:aditya.kuppa@asvagroup.org">aditya.kuppa@asvagroup.org</a></li>
+        <li><a href="tel:+19727424637">(972) 742-4637</a></li>
+        <li><a href="https://www.linkedin.com/in/akuppa01/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="contact.html?topic=partner#partner">Partner inquiries</a></li>
+      </ul>
+    </div>
+    <p class="site-footer__legal"><span>© 2026 ASVA Group</span><span>Demonstration work is labeled as such.</span></p>
+  </div>
+</footer>
 </body>
 </html>

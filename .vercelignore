@@ -1,0 +1,6 @@
+# Internal files: kept in the repository, never deployed.
+docs
+tests
+README.md
+CLAUDE_CODE_PROMPT.md
+.claude
