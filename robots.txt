@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://asva-video.vercel.app/sitemap.xml
+Sitemap: https://asvagroup.org/sitemap.xml

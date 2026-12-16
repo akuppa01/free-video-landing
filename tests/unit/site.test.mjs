@@ -24,7 +24,7 @@ for (const page of PAGES) {
     assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
     assert.match(html, /<title>[^<]{10,}<\/title>/);
     assert.match(html, /<meta name="description" content="[^"]{50,}">/);
-    assert.match(html, /<link rel="canonical" href="https:\/\/asva-video\.vercel\.app\/[^"]*">/);
+    assert.match(html, /<link rel="canonical" href="https:\/\/asvagroup\.org\/[^"]*">/);
     assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+">/);
     assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, 'exactly one h1');
     assert.match(html, /<a class="skip-link" href="#main">/);
@@ -85,7 +85,7 @@ for (const page of PAGES) {
 test('every page is in the sitemap', () => {
   const sitemap = read('sitemap.xml');
   for (const page of PAGES) {
-    const loc = page === 'index.html' ? 'https://asva-video.vercel.app/' : 'https://asva-video.vercel.app/' + page;
+    const loc = page === 'index.html' ? 'https://asvagroup.org/' : 'https://asvagroup.org/' + page;
     assert.ok(sitemap.includes('<loc>' + loc + '</loc>'), loc);
   }
 });

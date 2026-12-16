@@ -1,6 +1,6 @@
 # Redesign handoff
 
-Branch: `redesign/film-studio`. Production (`main`, asva-video.vercel.app, GitHub Pages) is unchanged.
+Branch: `redesign/film-studio`, merged to `main` on 2026-12-15 with owner approval. Official address: https://asvagroup.org (www, pm.asvagroup.org and www.pm redirect there; asva-video.vercel.app still serves the same build). Rollback: promote the previous production deployment `site-package-myy7wvmfn` in Vercel, or `git revert -m 1 <merge commit>` on `main`.
 
 Preview (always the latest commit on this branch): https://site-package-git-redesign-fi-686846-aditya-ks-projects-89027c29.vercel.app , currently deployment `site-package-j0abmc45g`. It is behind Vercel Authentication, so sign in to Vercel to view it.
 
